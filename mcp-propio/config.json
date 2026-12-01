@@ -1,0 +1,190 @@
+{
+  "caso": "finanzas",
+  "fecha_referencia": "2026-12-01",
+  "casos": {
+    "finanzas": {
+      "tabla": "datos/facturas.csv",
+      "herramientas": [
+        {
+          "nombre": "proximos_vencimientos",
+          "descripcion": "Facturas pendientes (emitidas y recibidas) que vencen a partir de la fecha de referencia, dentro del plazo que fija la configuración. Devuelve cada factura, el total y la regla aplicada. Úsala para preguntas como «¿qué vence esta semana?» o «¿qué tengo que cobrar o pagar pronto?».",
+          "operacion": "proximos",
+          "columna_fecha": "vencimiento",
+          "horizonte_dias": 7,
+          "excluir": {
+            "estado": [
+              "pagada"
+            ]
+          },
+          "total_de": "importe",
+          "nota_total": "Importes en euros. Importe total de las facturas pendientes próximas a vencer. Suma cobros (emitidas) y pagos (recibidas): no es lo que te deben ni un saldo de tesorería. Para separarlos, usa la columna tipo."
+        },
+        {
+          "nombre": "facturas_vencidas",
+          "descripcion": "Facturas cuyo vencimiento es anterior a la fecha de referencia y que no están pagadas. Úsala para impagos o retrasos.",
+          "operacion": "vencidos",
+          "columna_fecha": "vencimiento",
+          "excluir": {
+            "estado": [
+              "pagada"
+            ]
+          },
+          "total_de": "importe",
+          "nota_total": "Importes en euros. Importe total de las facturas vencidas sin pagar. Puede mezclar cobros (emitidas) y pagos (recibidas): mira la columna tipo."
+        },
+        {
+          "nombre": "pendiente_de_cobro_por_cliente",
+          "descripcion": "Suma de las facturas emitidas que siguen pendientes, agrupada por cliente, de mayor a menor importe.",
+          "operacion": "agrupar",
+          "agrupar_por": "cliente_o_proveedor",
+          "sumar": "importe",
+          "solo": {
+            "tipo": [
+              "emitida"
+            ]
+          },
+          "excluir": {
+            "estado": [
+              "pagada"
+            ]
+          }
+        },
+        {
+          "nombre": "buscar_facturas",
+          "descripcion": "Busca facturas por número o por nombre de cliente o proveedor (basta con una parte del nombre).",
+          "operacion": "buscar",
+          "columnas": [
+            "numero",
+            "cliente_o_proveedor"
+          ]
+        }
+      ]
+    },
+    "obra": {
+      "tabla": "datos/documentacion_cae.csv",
+      "herramientas": [
+        {
+          "nombre": "documentos_caducados",
+          "descripcion": "Documentos de subcontratas (coordinación de actividades empresariales, CAE) ya caducados en la fecha de referencia.",
+          "operacion": "vencidos",
+          "columna_fecha": "caduca"
+        },
+        {
+          "nombre": "caducan_pronto",
+          "descripcion": "Documentos de subcontratas que caducan dentro del plazo que fija la configuración.",
+          "operacion": "proximos",
+          "columna_fecha": "caduca",
+          "horizonte_dias": 15
+        },
+        {
+          "nombre": "pendientes_por_empresa",
+          "descripcion": "Cuántos documentos tiene pendientes de entregar cada subcontrata.",
+          "operacion": "agrupar",
+          "agrupar_por": "empresa",
+          "solo": {
+            "estado": [
+              "pendiente"
+            ]
+          }
+        }
+      ]
+    },
+    "rrhh": {
+      "tabla": "datos/incorporaciones.csv",
+      "herramientas": [
+        {
+          "nombre": "altas_proximas",
+          "descripcion": "Incorporaciones con fecha de alta dentro del plazo que fija la configuración, con su documentación.",
+          "operacion": "proximos",
+          "columna_fecha": "fecha_alta",
+          "horizonte_dias": 14
+        },
+        {
+          "nombre": "documentacion_pendiente",
+          "descripcion": "Incorporaciones a las que les falta documentación, con qué falta y quién es responsable.",
+          "operacion": "listar",
+          "solo": {
+            "documentacion": [
+              "pendiente"
+            ]
+          }
+        }
+      ]
+    },
+    "organizacion": {
+      "tabla": "datos/seguimientos.csv",
+      "herramientas": [
+        {
+          "nombre": "seguimientos_proximos",
+          "descripcion": "Acciones comerciales o tareas abiertas con fecha límite dentro del plazo que fija la configuración.",
+          "operacion": "proximos",
+          "columna_fecha": "fecha_limite",
+          "horizonte_dias": 7,
+          "excluir": {
+            "estado": [
+              "hecha"
+            ]
+          },
+          "total_de": "importe_oportunidad",
+          "nota_total": "Importe estimado de las oportunidades, en euros."
+        },
+        {
+          "nombre": "seguimientos_atrasados",
+          "descripcion": "Acciones abiertas cuya fecha límite ya ha pasado.",
+          "operacion": "vencidos",
+          "columna_fecha": "fecha_limite",
+          "excluir": {
+            "estado": [
+              "hecha"
+            ]
+          },
+          "total_de": "importe_oportunidad",
+          "nota_total": "Importe estimado de las oportunidades, en euros."
+        },
+        {
+          "nombre": "pendientes_por_responsable",
+          "descripcion": "Cuántas acciones abiertas tiene cada persona del equipo.",
+          "operacion": "agrupar",
+          "agrupar_por": "responsable",
+          "excluir": {
+            "estado": [
+              "hecha"
+            ]
+          }
+        }
+      ]
+    },
+    "comunicacion": {
+      "tabla": "datos/piezas.csv",
+      "herramientas": [
+        {
+          "nombre": "buscar_piezas",
+          "descripcion": "Busca piezas de comunicación ya hechas por título o por tema.",
+          "operacion": "buscar",
+          "columnas": [
+            "pieza",
+            "tema"
+          ]
+        },
+        {
+          "nombre": "interacciones_por_canal",
+          "descripcion": "Suma de interacciones de las piezas publicadas, por canal, de mayor a menor.",
+          "operacion": "agrupar",
+          "agrupar_por": "canal",
+          "sumar": "interacciones",
+          "solo": {
+            "estado": [
+              "publicada"
+            ]
+          }
+        },
+        {
+          "nombre": "guia_de_marca",
+          "descripcion": "Devuelve la guía de marca (tono, qué evitar, formato por canal). Úsala siempre antes de redactar cualquier texto para publicar.",
+          "operacion": "documento",
+          "archivo": "guia_marca.md"
+        }
+      ]
+    }
+  }
+}

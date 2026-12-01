@@ -1,0 +1,13 @@
+{
+  "titulo": "Mi panel de datos",
+  "descripcion": "Datos oficiales que se actualizan solos cada mañana.",
+  "fuentes": [
+    {
+      "id": "paro_alicante",
+      "nombre": "Tasa de paro en la provincia de Alicante/Alacant (%)",
+      "tabla_ine": "65349",
+      "filtros": ["3:283910", "18:454", "115:4"],
+      "ultimos_periodos": 8
+    }
+  ]
+}

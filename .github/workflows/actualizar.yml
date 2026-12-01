@@ -1,0 +1,29 @@
+# Actualiza los datos y la página cada mañana (git scraping).
+# También se puede lanzar a mano: pestaña Actions › Actualizar datos › Run workflow.
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: "0 7 * * *"   # todos los días a las 7:00 UTC (8:00 en España en invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar datos y generar la página
+        run: python scripts/actualizar.py
+      - name: Guardar los cambios en el historial
+        run: |
+          git config user.name "panel-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos web
+          git diff --staged --quiet || git commit -m "Datos actualizados $(date -u +'%Y-%m-%d')"
+          git push

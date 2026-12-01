@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi panel de datos</title>
+<style>
+  :root { --fondo:#f6f5f4; --texto:#16161a; --suave:#5e5e63; --acento:#e1071b; --tarjeta:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --fondo:#16161a; --texto:#f2f2f2; --suave:#a9a9ae; --tarjeta:#222226; } }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px; }
+  h1 { font-size:2.2rem; margin:0 0 4px; }
+  .desc { color:var(--suave); margin:0 0 24px; }
+  section { background:var(--tarjeta); border-radius:14px; padding:20px; margin-bottom:20px; }
+  h2 { font-size:1.15rem; margin:0 0 14px; }
+  .fila { display:grid; grid-template-columns:80px 1fr 64px; gap:10px; align-items:center; margin:6px 0; }
+  .etq { font:13px ui-monospace, monospace; color:var(--suave); }
+  .barra { height:14px; background:var(--acento); border-radius:4px; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .fuente, footer { font-size:13px; color:var(--suave); }
+  a { color:var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mi panel de datos</h1>
+  <p class="desc">Datos oficiales que se actualizan solos cada mañana.</p>
+  <section><h2>Tasa de paro en la provincia de Alicante/Alacant (%)</h2><div class="fila"><span class="etq">2024 T4</span><span class="barra" style="width:85.8%"></span><span class="num">13,31</span></div><div class="fila"><span class="etq">2025 T1</span><span class="barra" style="width:100.0%"></span><span class="num">15,51</span></div><div class="fila"><span class="etq">2025 T2</span><span class="barra" style="width:78.5%"></span><span class="num">12,18</span></div><div class="fila"><span class="etq">2025 T3</span><span class="barra" style="width:77.7%"></span><span class="num">12,05</span></div><div class="fila"><span class="etq">2025 T4</span><span class="barra" style="width:66.3%"></span><span class="num">10,29</span></div><div class="fila"><span class="etq">2026 T1</span><span class="barra" style="width:83.0%"></span><span class="num">12,87</span></div><div class="fila"><span class="etq">2026 T2</span><span class="barra" style="width:73.4%"></span><span class="num">11,38</span></div><div class="fila"><span class="etq">2026 T3</span><span class="barra" style="width:75.6%"></span><span class="num">11,73</span></div><p class="fuente">Fuente: INE, <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=65349">tabla 65349</a> · <a href="https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65349?tv=3%3A283910&amp;tv=18%3A454&amp;tv=115%3A4&amp;nult=8">datos en JSON</a> · <a href="datos/paro_alicante.csv">CSV</a></p></section>
+  <footer>Actualizado el 01/12/2026 09:10 UTC por <code>scripts/actualizar.py</code>.</footer>
+</main>
+</body>
+</html>

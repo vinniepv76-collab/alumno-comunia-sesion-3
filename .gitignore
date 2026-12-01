@@ -1,0 +1,6 @@
+# Claves y entornos locales: nunca se suben
+.env
+.venv/
+__pycache__/
+.DS_Store
+.ruff_cache/

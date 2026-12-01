@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "mi-mcp": {
+      "command": "python3",
+      "args": [
+        "mcp-propio/servidor.py"
+      ]
+    },
+    "boe": {
+      "type": "http",
+      "url": "https://reforma-digital.es/mcp/boe"
+    },
+    "subvenciones": {
+      "type": "http",
+      "url": "https://reforma-digital.es/mcp/subvenciones"
+    },
+    "licitaciones": {
+      "type": "http",
+      "url": "https://reforma-digital.es/mcp/contratacion"
+    },
+    "borme": {
+      "type": "http",
+      "url": "https://reforma-digital.es/mcp/borme"
+    },
+    "ayuntamientos": {
+      "type": "http",
+      "url": "https://reforma-digital.es/mcp/municipios"
+    },
+    "ine": {
+      "type": "http",
+      "url": "https://reforma-digital.es/mcp/ine"
+    }
+  }
+}
